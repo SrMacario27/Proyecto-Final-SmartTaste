@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartTaste — Recetas por Ingredientes y Macros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>SmartTaste</h1>
+      <span>Planificador de recetas por ingredientes, macros y cero desperdicio</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card-panel">
+      <h2>Inventario disponible</h2>
+      <div class="input-group">
+        <input type="text" id="inputIngrediente" placeholder="Ej. huevo, atún, tortillas, tomate..." />
+        <button id="btnAgregar" type="button">Añadir</button>
+      </div>
+      <p class="ayuda">Usa el botón <strong>Prioritario</strong> en cualquier ingrediente próximo a caducar para forzar su uso.</p>
+      <div id="contenedorChips" class="chips-grid"></div>
+
+      <div class="filtros-grid">
+        <label>
+          <span>Enfoque</span>
+          <select id="selectEnfoque">
+            <option value="Equilibrado">Equilibrado</option>
+            <option value="Alto en proteína">Alto en proteína</option>
+            <option value="Económico">Económico</option>
+            <option value="Ligero">Ligero</option>
+          </select>
+        </label>
+        <label>
+          <span>Tiempo máximo</span>
+          <select id="selectTiempo">
+            <option value="15 minutos">15 min</option>
+            <option value="30 minutos" selected>30 min</option>
+            <option value="45 minutos">45 min</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="btnGenerar" class="btn-principal" type="button">Generar propuestas</button>
+    </section>
+
+    <aside class="card-panel">
+      <h2>Lista de faltantes</h2>
+      <ul id="listaFaltantes" class="lista-simple"></ul>
+      <button id="btnCopiar" class="btn-secundario" type="button">Copiar faltantes</button>
+
+      <hr class="divisor" />
+
+      <h2>Recetas guardadas</h2>
+      <div id="contenedorGuardadas" class="lista-guardadas"></div>
+    </aside>
+
+    <section class="resultados-area">
+      <div class="resultados-header">
+        <h2>Propuestas generadas</h2>
+        <span id="estado" class="estado-texto"></span>
+      </div>
+      <div id="gridRecetas" class="recetas-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
